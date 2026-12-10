@@ -5,10 +5,6 @@ abstract class LuckyTask::Task
     property option_parser : OptionParser = OptionParser.new
     property output : IO = STDOUT
 
-    {% if !@type.abstract? %}
-      LuckyTask::Runner.register_task(self)
-    {% end %}
-
     # The name of your task as derived by the class name
     # Use the `task_name` macro to define a custom task name
     def self.task_name : String
