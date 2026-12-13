@@ -8,7 +8,7 @@ abstract class LuckyTask::Task
     # The name of your task as derived by the class name
     # Use the `task_name` macro to define a custom task name
     def self.task_name : String
-      "{{@type.name.gsub(/::/, ".").underscore}}"
+      "{{ @type.name.gsub(/::/, ".").underscore }}"
     end
 
     # By default, task summaries are optional.
@@ -51,7 +51,7 @@ abstract class LuckyTask::Task
   # to the task through the CLI
   macro summary(summary_text)
     def self.task_summary : String
-      {{summary_text}}
+      {{ summary_text }}
     end
   end
 
@@ -71,7 +71,7 @@ abstract class LuckyTask::Task
   # ```
   macro name(name_text)
     def self.task_name : String
-      {{name_text}}
+      {{ name_text }}
     end
   end
 
@@ -87,7 +87,7 @@ abstract class LuckyTask::Task
   # ```
   macro help_message(help_text)
     def self.task_help_message : String
-      {{help_text}}
+      {{ help_text }}
     end
   end
 

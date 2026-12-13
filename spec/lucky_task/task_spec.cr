@@ -26,7 +26,7 @@ describe LuckyTask::Task do
 
   describe "print_help_or_call" do
     it "prints the help_message for a found task when a help flag is passed" do
-      %w(--help -h help).each do |help_arg|
+      %w[--help -h help].each do |help_arg|
         task = My::CoolTask.new
         task.output = IO::Memory.new
         task.print_help_or_call(args: [help_arg])
@@ -52,7 +52,7 @@ describe LuckyTask::Task do
     it "allows the args to be optional" do
       task = TaskWithArgs.new.print_help_or_call(args: ["--model-name=User"]).as(TaskWithArgs)
       task.model_name.should eq "User"
-      task.model_type.should eq nil
+      task.model_type.should be_nil
     end
 
     it "allows using an arg shortcut" do
@@ -81,12 +81,12 @@ describe LuckyTask::Task do
 
     it "sets switch flags that default to false" do
       task = TaskWithSwitchFlags.new.print_help_or_call(args: [] of String).as(TaskWithSwitchFlags)
-      task.admin?.should eq false
+      task.admin?.should be_false
     end
 
     it "sets switch flags from args" do
       task = TaskWithSwitchFlags.new.print_help_or_call(args: ["-a"]).as(TaskWithSwitchFlags)
-      task.admin?.should eq true
+      task.admin?.should be_true
     end
 
     it "sets int32 flags that default to 0" do
