@@ -18,10 +18,10 @@ class LuckyTask::Runner
       puts help_text
     elsif task_name.nil?
       io.puts <<-HELP_TEXT
-      Missing a task name
+        Missing a task name
 
-      To see a list of available tasks, run #{"lucky tasks".colorize(:green)}
-      HELP_TEXT
+        To see a list of available tasks, run #{"lucky tasks".colorize(:green)}
+        HELP_TEXT
     else
       if task = find_task(task_name)
         task.output = io
@@ -37,12 +37,12 @@ class LuckyTask::Runner
 
   def self.help_text : Nil
     puts <<-HELP_TEXT
-    Usage: lucky name.of.task [options]
+      Usage: lucky name.of.task [options]
 
-    Available tasks:
+      Available tasks:
 
-    #{tasks_list}
-    HELP_TEXT
+      #{tasks_list}
+      HELP_TEXT
   end
 
   def self.find_task(task_name : String) : LuckyTask::Task?
